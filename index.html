@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgenDexGrasp: Universal Dexterous Grasping with Agent-Learned Skills</title>
+<meta name="description" content="A coding agent autonomously develops a library of closed-loop code policies for general-purpose dexterous grasping across tasks, environments, and robot embodiments.">
+<meta property="og:title" content="AgenDexGrasp: Universal Dexterous Grasping with Agent-Learned Skills">
+<meta property="og:description" content="One coding agent, one infrastructure, a library of executable grasping skills that transfer across hands, arms, and mounts.">
+<meta property="og:image" content="assets/img/teaser.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Agen<span>Dex</span>Grasp</a>
+    <nav>
+      <a href="#method">Method</a>
+      <a href="#code">Code policies</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#embodiments">Embodiments</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#real">Real world</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker"><i></i>Coding agents for dexterous grasping</span>
+    <h1>Agen<em>Dex</em>Grasp</h1>
+    <p class="subtitle">Universal Dexterous Grasping with Agent-Learned Skills</p>
+
+    <p class="authors">
+      <span>Xin Fei<sup>1,*</sup></span>
+      <span>Yuhong Chen<sup>2,*</sup></span>
+      <span>Jiawei Li<sup>3</sup></span>
+      <span>Yijie Liao<sup>1</sup></span>
+      <span>Jiajin Wu<sup>3</sup></span>
+      <span>Zhuowei Liang<sup>3</sup></span>
+      <span>Rui Yang<sup>3</sup></span>
+      <span>Yijie Gu<sup>3</sup></span>
+      <span>Zhaoyu Mu<sup>4</sup></span>
+      <span>Zixuan Liu<sup>1</sup></span>
+      <span>Lin Shao<sup>1,3,†</sup></span>
+    </p>
+    <p class="affil">
+      <span><sup>1</sup>National University of Singapore</span>
+      <span><sup>2</sup>Nanyang Technological University</span>
+      <span><sup>3</sup>RoboScience</span>
+      <span><sup>4</sup>University of California, San Diego</span>
+      <span class="note"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</span>
+    </p>
+
+    <div class="actions">
+      <span class="btn primary soon" style="color:#fff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
+        Paper <small style="color:#b9cfc8">coming soon</small></span>
+      <span class="btn soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4l14 16M19 4L5 20"/></svg>
+        arXiv <small>coming soon</small></span>
+      <span class="btn soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg>
+        Code <small>coming soon</small></span>
+      <a class="btn" href="#real">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 5l11 7-11 7z"/></svg>
+        Real-robot videos</a>
+    </div>
+
+    <div class="teaser reveal">
+      <div class="frame"><img src="assets/img/teaser.jpg" alt="Overview of AgenDexGrasp: skill acquisition, zero-shot cross-embodiment transfer, and grasping across tasks and environments"></div>
+      <p class="caption"><b>Overview.</b> (a) A coding agent autonomously develops a library of reusable grasping skills. (b) One-time geometric calibration lets shared code policies transfer zero-shot across hands, arms, and mounting configurations. (c) The library covers a wide range of dexterous grasping tasks, environments, and embodiments.</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="n">10</div><p>grasping tasks, on open tabletops and in confined spaces</p></div>
+      <div class="stat"><div class="n">87.1<small>%</small></div><p>average success on unseen objects in simulation</p></div>
+      <div class="stat"><div class="n">84.2<small>%</small></div><p>zero-shot, one code policy on 56 unseen robot configurations</p></div>
+      <div class="stat"><div class="n">91.7<small>%</small></div><p>after at most 30 minutes of few-shot tuning per embodiment</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="abstract">
+  <div class="wrap narrow reveal">
+    <div class="eyebrow">Abstract</div>
+    <p class="abstract" style="margin-top:22px">Despite substantial progress in dexterous grasping, existing approaches remain largely task-specific, requiring extensive engineering across tasks, environments, and robot embodiments. We present AgenDexGrasp, a unified framework for general-purpose dexterous grasping that enables autonomous skill acquisition, reuse, and transfer. Built on a shared infrastructure for perception, control, simulation, and verification, AgenDexGrasp employs a coding agent to develop and refine a library of closed-loop code policies through iterative code generation and simulation feedback. The resulting library covers general, conditional, functional, dynamic, tiny and flat object, multi-object, and bimanual grasping, as well as grasping in dense clutter and confined spaces. Through geometry-conditioned code policies, AgenDexGrasp enables a single policy per task to generalize zero-shot to unseen hands, arms, and mounting configurations, with optional lightweight few-shot adaptation.</p>
+  </div>
+</section>
+
+<section id="method" class="tint">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>01</b>Method</div>
+      <h2>The agent never trains a network. Its only output is an edit to a program.</h2>
+      <p class="lede">Each skill is a closed-loop <em>code policy</em>: an executable program that maps the point clouds of the target and the scene, plus the robot's joint positions, to arm and hand joint targets. Starting from an initial policy, a coding agent improves it one edit at a time, and an edit is kept only if the robot performs better in simulation.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h3>Diagnose</h3><p>Inspect rollouts on training objects: how often the policy succeeds, which objects fail, and in which phase: reaching, closing, or lifting.</p></div>
+      <div class="step"><h3>Propose</h3><p>Write a candidate by editing the code: adjust a parameter, rewrite a rule, or add a behaviour such as recovery from a slip.</p></div>
+      <div class="step"><h3>Simulate</h3><p>Run old and new policies in parallel from identical initial states, on a freshly sampled batch and on a fixed regression set.</p></div>
+      <div class="step"><h3>Verify</h3><p>Accept the edit only if it improves on the random batch and does not get worse on the regression set.</p></div>
+    </div>
+    <p class="rule reveal">Every edit and its outcome is recorded and shown to the agent in later iterations. Test objects are never simulated during development; the frozen policy is evaluated on them once.</p>
+    <div class="figure reveal">
+      <div class="frame"><img src="assets/img/pipeline.jpg" alt="AgenDexGrasp pipeline: task description and assets, agentic skill development loop, skill library, cross-embodiment transfer"></div>
+      <p class="caption"><b>Pipeline.</b> Given a task description and object assets, the agent develops closed-loop code policies through iterative failure diagnosis, code editing, simulation, and verification. The policies form a reusable skill library and generalize across embodiments through geometry-conditioned rules and a one-time kinematic calibration.</p>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>02</b>Code policies</div>
+      <h2>Skills you can read.</h2>
+      <p class="lede">A skill is a program instead of network weights, so its behaviour can be inspected and its failures traced to specific rules. Below, the calibrate-and-plan structure shared by every embodiment, followed by excerpts from policies the agent wrote.</p>
+    </div>
+    <div class="code reveal">
+      <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Calibrate → plan</button><button class="tab" role="tab" aria-selected="false">Read the scene</button><button class="tab" role="tab" aria-selected="false">Closed-loop step</button><button class="tab" role="tab" aria-selected="false">React to contact</button></div>
+      <div class="panel on" role="tabpanel"><aside><span class="tag">Schematic</span><h3>One program, any robot</h3>A one-time calibration reads the URDF and mounts and computes the geometry of the embodiment. Frozen, shared rules turn that geometry and the point clouds into arm and finger motion. A new robot reruns only the calibration.<span class="src">Figure 3 of the paper</span></aside><pre data-lang="python"># Embodiment-specific calibration (once)
+def calibrate(urdf, mount):
+    G = parse_kinematics(urdf, mount)
+
+    # Hand morphology and articulation
+    G.palm   = infer_palm_frame(G)
+    G.digits = extract_finger_chains(G)
+    G.thumb  = identify_opposing_digit(G)
+    G.flex   = identify_flexion_axes(G)
+    G.limits = extract_joint_limits(G)
+    G.scale  = estimate_finger_reach(G)
+
+    # Contact geometry and closing kinematics
+    G.pads   = extract_finger_pads(G)
+    G.poses  = generate_preshapes(G)
+    G.paths  = simulate_closure_FK(G)
+    G.gap    = mid_closure_aperture(G.paths)
+    G.draw   = thumb_retraction(G)
+
+    # Arm and mounting configuration
+    G.base   = arm_base_transform(G)
+    G.tool   = wrist_to_palm_transform(G)
+    G.FK, G.IK = build_arm_solvers(G)
+    return G
+
+# Shared learned rules (frozen)
+def plan(G, obj_pc, env_pc, q):
+    shape = object_geometry(obj_pc)
+    plane = support_plane(env_pc)
+
+    # Preshape, curl, thumb opposition,
+    # closure timing and grasp strength
+    fingers = finger_rules(G, shape)
+
+    # Palm placement and approach direction
+    poses = pose_rules(G, shape, plane)
+    grasps = feasible_grasps(G, poses, q)
+    return rank_and_plan(grasps, fingers,
+                         G, obj_pc, plane)
+
+# Zero-shot execution on a new embodiment
+G = calibrate(new_urdf, mount)
+for t, (obj_pc, env_pc, q) in observations:
+    if initial_frame(t):
+        traj = plan(G, obj_pc, env_pc, q)
+    action = feedback(G, traj, obj_pc, q, t)
+    execute(action)</pre></div><div class="panel" role="tabpanel"><aside><span class="tag">Excerpt · dense clutter</span><h3>From raw points to a support plane and an obstacle map</h3>The clutter skill receives an unlabelled scene cloud. It first finds the surface the target rests on, then rasterises everything above it into a 6&nbsp;mm height map used to keep the hand clear of neighbours.<span class="src">skills/opc_t3_xhand.py</span></aside><pre data-lang="python">def _floor(environment: np.ndarray, bottom_m: float) -&gt; float:
+    samples = environment[environment[:, 2] &lt;= bottom_m + .008]
+    if len(samples) &lt; 12:
+        return bottom_m
+    z_mm = np.rint(samples[:, 2] * 1000)
+    levels, counts = np.unique(z_mm, return_counts=True)
+    candidates = levels[counts &gt;= max(12, .16 * counts.max())]
+    if not len(candidates):
+        return bottom_m
+    areas = [np.prod(np.ptp(samples[z_mm == value, :2], axis=0)) for value in candidates]
+    plausible = candidates[np.asarray(areas) &gt;= .55 * max(areas)]
+    support = plausible[np.argmin(abs(plausible - 1000 * bottom_m))] / 1000
+    return float(np.clip(support, bottom_m - .06, bottom_m + .008))
+
+
+class _Columns:
+
+    def __init__(self, points: np.ndarray, center: np.ndarray, floor_m: float) -&gt; None:
+        mask = (points[:, 2] &gt; floor_m + .004) &amp; (abs(points[:, :2] - center) &lt; .24).all(1)
+        xy, z = points[mask, :2], points[mask, 2]
+        origin = np.floor(center / .006).astype(int) - 41
+        cells = np.floor(xy / .006).astype(int) - origin
+        heights = np.full((83, 83), -np.inf)
+        np.maximum.at(heights, tuple(cells.T), z)
+        occupied = np.nonzero(np.isfinite(heights))
+        self.xy = .006 * (np.column_stack(occupied) + origin + .5)
+        self.height = heights[occupied]
+
+    …</pre></div><div class="panel" role="tabpanel"><aside><span class="tag">Excerpt · dense clutter</span><h3>Every tick: track, balance, tighten, then bound the command</h3>Planning happens once, on the first frame. After that each control step corrects the planned row against the measured target cloud and joint positions, and clamps how far any joint may lead its measurement.<span class="src">skills/opc_t3_xhand.py</span></aside><pre data-lang="python">class Candidate:
+
+    …
+
+    def __call__(self, frame: CloudFrame) -&gt; np.ndarray:
+        if frame.tick == 0:
+            self.motion = self._start(frame)
+        if self.motion is None:
+            return self.previous.copy()
+        motion = self.motion
+        row = motion.rows[frame.tick].copy()
+        self._track(frame, row, motion)
+        self._balance(frame, row, motion)
+        advance = 6 if (self.preload or self.tapered) and np.array_equal(self.sides, self.pads.sign) else 0
+        if frame.tick &gt; motion.lift_tick - advance and (not self.retry or self.carried):
+            self._tighten(frame, row, motion)
+
+        …
+
+        row[n:] = frame.q_rad[n:] + np.clip(row[n:] - frame.q_rad[n:], -finger_limit, finger_limit)
+        if frame.tick &gt; .72 * motion.close_tick:
+            row[:n] = frame.q_rad[:n] + np.clip(row[:n] - frame.q_rad[:n], -.10, .10)
+        step = np.clip(row - self.previous, -self.step_rad, self.step_rad)
+        self.previous = np.clip(self.previous + step, *self.limits.T)
+        return self.previous.copy()</pre></div><div class="panel" role="tabpanel"><aside><span class="tag">Excerpt · cross-embodiment</span><h3>Ease off when the object is pushed, squeeze when it slips</h3>Two feedback rules of the shared general-grasping policy. Both are written on measured quantities, object drift and finger tracking lag, so they apply unchanged on every hand.<span class="src">cross_embodiment/cloud_grasp/policy.py</span></aside><pre data-lang="python">class Controller:
+
+    …
+
+    def adapt(self, points, fingers, t):
+        &quot;&quot;&quot;Reduce closing depth once if the object is being pushed away.&quot;&quot;&quot;
+        delta = points.mean(0, dtype=float) - self.ref - self.applied
+        self.motion = float(np.linalg.norm(delta[:2]))
+        lag = np.abs(self.mix[t] - fingers)
+        blocked = np.quantile(lag, 0.75)
+        limit = self.cfg[&quot;adaptive&quot;][&quot;relief&quot;]
+        risk = max(
+            smooth((self.motion - 0.004) / 0.015), smooth((blocked - 0.07) / 0.18)
+        )
+        self.gain = self.initial_gain * (1.0 - limit * risk)
+
+    def recover(self, t, points, q):
+        # INVARIANT: A wrist-frame measurement separates actual slip from commanded lift.
+        if (t - self.grip) % 6 == 0:
+            x, r, *_ = self.arm.fk(q[: self.n])
+            center = (points.mean(0, dtype=float) - x[0]) @ r[0]
+            if t == self.grip:
+                self.anchor = center
+            drift = float(np.linalg.norm(center - self.anchor))
+            self.slip = max(self.slip, drift)
+            self.want = self.tune[&quot;slip&quot;] * smooth((self.slip - 0.002) / 0.009)
+            if drift &gt; 0.04:
+                self.want = 0.0
+        self.extra += np.clip(self.want - self.extra, -0.003, 0.003)</pre></div>
+    </div>
+    <p class="note">Excerpts are shown as written by the agent; omitted code is marked with “…”.</p>
+  </div>
+</section>
+
+<section id="tasks" class="tint">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>03</b>Tasks</div>
+      <h2>Ten grasping tasks, one agent, one infrastructure.</h2>
+      <p class="lede">The same agent and infrastructure independently develop a policy for every task on XHand, Shadow Hand, and Wuji Hand. Only the task description and the assets differ.</p>
+    </div>
+    <div class="figure reveal">
+      <div class="frame"><img src="assets/img/multi_task.jpg" alt="Simulation rollouts across the dexterous grasping tasks"></div>
+      <p class="caption"><b>Skill library in simulation.</b> From single-object tabletop grasping to coordinated bimanual grasping and extraction from cabinets and boxes.</p>
+    </div>
+    <div class="table-card reveal">
+      <table>
+        <thead><tr><th>Success on unseen objects (%)</th><th>XHand</th><th>Shadow</th><th>Wuji</th></tr></thead>
+        <tbody><tr class="group"><td colspan="4">Tabletop grasping</td></tr><tr><td>General object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.32)">96.17</span></td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.52</span></td><td><span class="pill" style="background:rgba(31,122,102,0.30)">92.58</span></td></tr><tr><td>Conditional grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.79</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.27)">88.11</span></td></tr><tr><td>Dynamic object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.30)">93.17</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.73</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.58</span></td></tr><tr><td>Tiny / flat object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.27)">87.40</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.31)">94.50</span></td></tr><tr><td>Functional grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.25</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.30</span></td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.20</span></td></tr><tr><td>Multi-object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.40</span></td><td><span class="pill" style="background:rgba(31,122,102,0.32)">95.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.32)">95.50</span></td></tr><tr><td>Grasping in dense clutter</td><td><span class="pill" style="background:rgba(31,122,102,0.27)">88.50</span></td><td><span class="pill" style="background:rgba(31,122,102,0.25)">85.00</span></td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.00</span></td></tr><tr><td>Bimanual grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.20)">77.50</span></td><td><span class="pill" style="background:rgba(31,122,102,0.22)">80.10</span></td><td><span class="pill" style="background:rgba(31,122,102,0.21)">79.20</span></td></tr><tr class="group"><td colspan="4">Confined-space grasping</td></tr><tr><td>In-cabinet grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.16)">71.00</span></td><td><span class="pill" style="background:rgba(31,122,102,0.20)">77.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.07)">58.00</span></td></tr><tr><td>In-box grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.25)">85.60</span></td><td><span class="pill" style="background:rgba(31,122,102,0.27)">87.60</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.60</span></td></tr><tr class="avg"><td>Average</td><td>87.78</td><td>87.01</td><td>86.63</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Single-embodiment setting, Isaac Sim at 120&nbsp;Hz. Success means lifting the object by at least 10&nbsp;cm and holding it for at least 1&nbsp;s, plus the task-specific condition; confined-space tasks require the object to end outside the cabinet or above the box. All numbers are on held-out test objects.</p>
+  </div>
+</section>
+
+<section id="embodiments">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>04</b>Cross-embodiment</div>
+      <h2>One policy, shared across hands, arms, and mounts.</h2>
+      <p class="lede">Robot-specific constants are replaced by rules written on geometric quantities computed from the URDF: how far the hand opens under a shared closing motion, how far the thumb retracts, which palm poses the arm can reach. The program is never told which robot it controls, so deploying on a new one requires only rerunning the calibration.</p>
+    </div>
+    <div class="figure reveal">
+      <div class="frame"><img src="assets/img/cross_emb.jpg" alt="General object grasping on all 80 embodiments"></div>
+      <p class="caption"><b>80 embodiments, one program.</b> Five hands, four arms, table and wall mounts, parallel and vertical hand mounts, all running the same general-grasping policy.</p>
+    </div>
+    <div class="chart reveal"><div class="row"><div class="label">Training configurations<small>24 configurations, unseen objects</small></div><div class="bars"><div class="bar ours" title="Shared policy"><div class="track"><div class="fill" data-v="92.89"></div></div><b>92.9</b></div></div></div><div class="row"><div class="label">Seen hands · unseen arms<small>xArm6 and UR5 with XHand, Shadow, Wuji</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="91.66"></div></div><b>91.7</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="92.03"></div></div><b>92.0</b></div></div></div><div class="row"><div class="label">XHand Pro · unseen hand<small>on the training arms</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="85.54"></div></div><b>85.5</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="90.58"></div></div><b>90.6</b></div></div></div><div class="row"><div class="label">Sharpa · unseen hand<small>on the training arms</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="72.76"></div></div><b>72.8</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="93.67"></div></div><b>93.7</b></div></div></div><div class="row"><div class="label">Unseen hand and unseen arm<small>XHand Pro / Sharpa on xArm6 / UR5</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="78.19"></div></div><b>78.2</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="90.84"></div></div><b>90.8</b></div></div></div></div>
+    <div class="legend"><span><i class="ours"></i>Zero-shot: no change to code or parameters</span><span><i class="few"></i>Few-shot: agent tunes for at most 30 minutes</span></div>
+    <p class="note">General object grasping, success (%) on unseen objects. The shared policy is developed on 24 configurations (XHand, Shadow, Wuji × xArm7, Franka × two arm mounts × two hand mounts). On five harder tasks with seven arms, six wrist connectors, and twelve hands, zero-shot success averages 82.8% on seen configurations and 83.1%, 77.7%, and 78.6% with an unseen connector, hand, and arm.</p>
+  </div>
+</section>
+
+<section id="comparison" class="tint">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>05</b>Comparison</div>
+      <h2>Against learning-based methods, on their own protocols.</h2>
+      <p class="lede">For each task we develop and evaluate a code policy under the setup of the corresponding baseline: its simulator, embodiment, objects, and success criterion.</p>
+    </div>
+    <div class="chart reveal"><div class="row"><div class="label">General objects<small>vs. 𝒯(ℛ,𝒪) Grasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="98.1"></div></div><b>98.1</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="94.6"></div></div><b>94.6</b></div></div></div><div class="row"><div class="label">Tiny objects<small>vs. DemoGrasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="68.6"></div></div><b>68.6</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="39.4"></div></div><b>39.4</b></div></div></div><div class="row"><div class="label">Functional grasping<small>vs. CorDex · stability only</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="82.2"></div></div><b>82.2</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="60.0"></div></div><b>60.0</b></div></div></div><div class="row"><div class="label">Multi-object grasping<small>vs. MoDex</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="67.6"></div></div><b>67.6</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="59.2"></div></div><b>59.2</b></div></div></div><div class="row"><div class="label">Dense clutter<small>vs. AdaClearGrasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="97.1"></div></div><b>97.1</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="76.0"></div></div><b>76.0</b></div></div></div><div class="row"><div class="label">Bimanual grasping<small>vs. DexMimicGen</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="100.0"></div></div><b>100.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="88.7"></div></div><b>88.7</b></div></div></div><div class="row"><div class="label">In-cabinet · in-distribution<small>vs. GR00T-N1.7 on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="96.0"></div></div><b>96.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="70.0"></div></div><b>70.0</b></div></div></div><div class="row"><div class="label">In-cabinet · out-of-distribution<small>vs. GR00T-N1.7 on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="98.0"></div></div><b>98.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="0.0"></div></div><b>0.0</b></div></div></div><div class="row"><div class="label">In-box · in-distribution<small>vs. π₀.₅ on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="90.0"></div></div><b>90.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="48.0"></div></div><b>48.0</b></div></div></div><div class="row"><div class="label">In-box · out-of-distribution<small>vs. π₀.₅ on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="90.0"></div></div><b>90.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="20.0"></div></div><b>20.0</b></div></div></div></div>
+    <div class="legend"><span><i class="ours"></i>AgenDexGrasp</span><span><i></i>Learning-based baseline</span></div>
+    <p class="note">Success rate (%). Baselines with released checkpoints are run head-to-head on paired initial states; for the others we follow the official protocol and compare with the best reported number. The tiny-object split is built by downscaling unseen objects. CorDex is compared on grasp stability only. On BiDex-100 the leaderboard policies observe RGB images, whereas our code policy observes point clouds.</p>
+  </div>
+</section>
+
+<section id="real">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>06</b>Real world</div>
+      <h2>From simulation to a real arm and hand.</h2>
+      <p class="lede">We deploy the skills on a real robot for general object grasping, tiny object grasping, and grasping in dense clutter, with the same success criteria as in simulation.</p>
+    </div>
+    <div class="vlist">
+      <article class="vrow reveal">
+        <div class="vtext">
+          <span class="vnum">01</span>
+          <h3>General objects</h3>
+          <p>Everyday objects of varied shape and size, grasped one at a time from the table: a baseball, a toy car, a cup, a can, fruit models, and more.</p>
+          <span class="vmeta">10 objects</span>
+          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="0.5" class="on">0.5×</button><button type="button" data-rate="1">1×</button></div>
+        </div>
+        <video src="assets/video/general.mp4" poster="assets/video/general.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
+      </article>
+      <article class="vrow reveal">
+        <div class="vtext">
+          <span class="vnum">02</span>
+          <h3>Tiny objects</h3>
+          <p>Small and flat objects that leave little room between the fingertips and the table.</p>
+          <span class="vmeta">8 objects</span>
+          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="0.5" class="on">0.5×</button><button type="button" data-rate="1">1×</button></div>
+        </div>
+        <video src="assets/video/tiny.mp4" poster="assets/video/tiny.jpg" style="aspect-ratio:2344/1440" muted loop playsinline preload="metadata"></video>
+      </article>
+      <article class="vrow reveal">
+        <div class="vtext">
+          <span class="vnum">03</span>
+          <h3>Dense clutter</h3>
+          <p>Picking a target out of a pile of objects without lifting its neighbours.</p>
+          <span class="vmeta">8 targets</span>
+          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="0.5" class="on">0.5×</button><button type="button" data-rate="1">1×</button></div>
+        </div>
+        <video src="assets/video/clutter.mp4" poster="assets/video/clutter.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
+      </article>
+    </div>
+    <div class="setup reveal">
+      <div><h4>Sensing</h4><p>Two Intel RealSense D435 cameras capture RGB-D observations from complementary viewpoints.</p></div>
+      <div><h4>Target cloud</h4><p>Given a bounding box in the first frame, SAM2 tracks and segments the target; the segmented depth from both cameras is fused at every timestep.</p></div>
+      <div><h4>Scene cloud</h4><p>Points sampled on the tabletop plane; in clutter, non-target points above the table are added to represent surrounding obstacles.</p></div>
+    </div>
+    <div class="figure reveal">
+      <div class="frame"><img src="assets/img/realworld.jpg" alt="Real-world dexterous grasping execution"></div>
+      <p class="caption"><b>Real-world execution.</b> Key frames from six grasps: general objects (donut, teacup), tiny objects (hex nut, workpiece), and dense clutter (starfruit, pomegranate).</p>
+    </div>
+  </div>
+</section>
+
+<section id="cite" class="tint">
+  <div class="wrap narrow reveal">
+    <div class="eyebrow">Citation</div>
+    <h2 style="font-size:34px">BibTeX</h2>
+    <div class="bib">
+      <button class="copy" type="button">Copy</button>
+<pre>@misc{fei2026agendexgrasp,
+  title  = {AgenDexGrasp: Universal Dexterous Grasping
+            with Agent-Learned Skills},
+  author = {Fei, Xin and Chen, Yuhong and Li, Jiawei and Liao, Yijie
+            and Wu, Jiajin and Liang, Zhuowei and Yang, Rui and Gu, Yijie
+            and Mu, Zhaoyu and Liu, Zixuan and Shao, Lin},
+  year   = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AgenDexGrasp · 2026</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" aria-hidden="true"><img alt=""></div>
+<script src="app.js"></script>
+</body>
+</html>

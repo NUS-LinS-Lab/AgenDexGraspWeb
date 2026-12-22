@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -36,7 +36,7 @@
 <div class="hero">
   <div class="wrap">
     <span class="kicker"><i></i>Coding agents for dexterous grasping</span>
-    <h1>Agen<em>Dex</em>Grasp</h1>
+    <h1>Agen<span>Dex</span>Grasp</h1>
     <p class="subtitle">Universal Dexterous Grasping with Agent-Learned Skills</p>
 
     <p class="authors">
@@ -57,13 +57,13 @@
       <span><sup>2</sup>Nanyang Technological University</span>
       <span><sup>3</sup>RoboScience</span>
       <span><sup>4</sup>University of California, San Diego</span>
-      <span class="note"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</span>
+      <span class="marks"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</span>
     </p>
 
     <div class="actions">
-      <span class="btn primary soon" style="color:#fff">
+      <a class="btn primary" href="assets/AgenDexGrasp.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
-        Paper <small style="color:#b9cfc8">coming soon</small></span>
+        Paper</a>
       <span class="btn soon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4l14 16M19 4L5 20"/></svg>
         arXiv <small>coming soon</small></span>
@@ -347,11 +347,6 @@ class _Columns:
         </div>
         <video src="assets/video/clutter.mp4" poster="assets/video/clutter.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
       </article>
-    </div>
-    <div class="setup reveal">
-      <div><h4>Sensing</h4><p>Two Intel RealSense D435 cameras capture RGB-D observations from complementary viewpoints.</p></div>
-      <div><h4>Target cloud</h4><p>Given a bounding box in the first frame, SAM2 tracks and segments the target; the segmented depth from both cameras is fused at every timestep.</p></div>
-      <div><h4>Scene cloud</h4><p>Points sampled on the tabletop plane; in clutter, non-target points above the table are added to represent surrounding obstacles.</p></div>
     </div>
     <div class="figure reveal">
       <div class="frame"><img src="assets/img/realworld.jpg" alt="Real-world dexterous grasping execution"></div>

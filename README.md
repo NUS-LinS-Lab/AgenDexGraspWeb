@@ -1,6 +1,6 @@
 # AgenDexGrasp project page
 
-Static site for *AgenDexGrasp: Universal Dexterous Grasping with Agent-Learned Skills*.
+Static site for *AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills*.
 
 - `index.html`, `style.css`, `app.js`: the page; no build step.
 - `assets/img`: figures exported from the paper.

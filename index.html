@@ -21,12 +21,12 @@
   <div class="wrap">
     <a class="brand" href="#top">Agen<span>Dex</span>Grasp</a>
     <nav>
-      <a href="#method">Method</a>
-      <a href="#code">Code policies</a>
+      <a href="#real">Real world</a>
       <a href="#tasks">Tasks</a>
       <a href="#embodiments">Embodiments</a>
       <a href="#comparison">Comparison</a>
-      <a href="#real">Real world</a>
+      <a href="#method">Method</a>
+      <a href="#code">Code policies</a>
       <a href="#cite">Cite</a>
     </nav>
   </div>
@@ -77,7 +77,7 @@
 
     <div class="teaser reveal">
       <div class="frame"><img src="assets/img/teaser.jpg" alt="Overview of AgenDexGrasp: skill acquisition, zero-shot cross-embodiment transfer, and grasping across tasks and environments"></div>
-      <p class="caption"><b>Overview.</b> (a) A coding agent autonomously develops a library of reusable grasping skills. (b) One-time geometric calibration lets shared code policies transfer zero-shot across hands, arms, and mounting configurations. (c) The library covers a wide range of dexterous grasping tasks, environments, and embodiments.</p>
+      <p class="caption"><b>Overview.</b> (a) A coding agent develops a library of reusable grasping skills. (b) A one-time geometric calibration transfers them zero-shot across hands, arms, and mounts. (c) The library covers a wide range of tasks and environments.</p>
     </div>
 
     <div class="stats reveal">
@@ -92,27 +92,123 @@
 <section id="abstract">
   <div class="wrap narrow reveal">
     <div class="eyebrow">Abstract</div>
-    <p class="abstract" style="margin-top:22px">Despite substantial progress in dexterous grasping, existing approaches remain largely task-specific, requiring extensive engineering across tasks, environments, and robot embodiments. We present AgenDexGrasp, a unified framework for general-purpose dexterous grasping that enables autonomous skill acquisition, reuse, and transfer. Built on a shared infrastructure for perception, control, simulation, and verification, AgenDexGrasp employs a coding agent to develop and refine a library of closed-loop code policies through iterative code generation and simulation feedback. The resulting library covers general, conditional, functional, dynamic, tiny and flat object, multi-object, and bimanual grasping, as well as grasping in dense clutter and confined spaces. Through geometry-conditioned code policies, AgenDexGrasp enables a single policy per task to generalize zero-shot to unseen hands, arms, and mounting configurations, with optional lightweight few-shot adaptation.</p>
+    <p class="abstract" style="margin-top:22px">Dexterous grasping methods remain largely task-specific, requiring extensive engineering for each task, environment, and robot. AgenDexGrasp is a unified framework in which a coding agent develops and refines a library of closed-loop code policies through iterative code generation and simulation feedback, on a shared infrastructure for perception, control, simulation, and verification. The library covers general, conditional, functional, dynamic, tiny and flat object, multi-object, and bimanual grasping, as well as grasping in dense clutter and confined spaces. With geometry-conditioned code policies, a single policy per task generalizes zero-shot to unseen hands, arms, and mounting configurations, with optional few-shot adaptation.</p>
+  </div>
+</section>
+
+<section id="real" class="tint">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>01</b>Real world</div>
+      <h2>From simulation to a real arm and hand.</h2>
+      <p class="lede">Three skills deployed on an xArm7 with an XHand, under the same success criteria as in simulation.</p>
+    </div>
+    <div class="vlist">
+      <article class="vrow reveal">
+        <div class="vtext">
+          <span class="vnum">01</span>
+          <h3>General objects</h3>
+          <p>Everyday objects of varied shape and size.</p>
+          <span class="robot">xArm7 + XHand</span>
+          <div class="rate">89<i>%</i><small>success rate</small></div>
+          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="0.5">0.5×</button></div>
+        </div>
+        <video src="assets/video/general.mp4" poster="assets/video/general.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
+      </article>
+      <article class="vrow reveal">
+        <div class="vtext">
+          <span class="vnum">02</span>
+          <h3>Tiny objects</h3>
+          <p>Small, flat objects close to the table.</p>
+          <span class="robot">xArm7 + XHand · tri-camera FingerEye</span>
+          <div class="rate">76<i>%</i><small>success rate</small></div>
+          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="0.5">0.5×</button></div>
+        </div>
+        <video src="assets/video/tiny.mp4" poster="assets/video/tiny.jpg" style="aspect-ratio:2344/1440" muted loop playsinline preload="metadata"></video>
+      </article>
+      <article class="vrow reveal">
+        <div class="vtext">
+          <span class="vnum">03</span>
+          <h3>Dense clutter</h3>
+          <p>One target picked out of a pile.</p>
+          <span class="robot">xArm7 + XHand</span>
+          <div class="rate">87<i>%</i><small>success rate</small></div>
+          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="0.5">0.5×</button></div>
+        </div>
+        <video src="assets/video/clutter.mp4" poster="assets/video/clutter.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tasks">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>02</b>Tasks</div>
+      <h2>Ten grasping tasks, one agent, one infrastructure.</h2>
+      <p class="lede">A separate policy for every task on XHand, Shadow Hand, and Wuji Hand. Only the task description and the assets change.</p>
+    </div>
+    <div class="figure reveal">
+      <div class="frame"><img src="assets/img/multi_task.jpg" alt="Simulation rollouts across the dexterous grasping tasks"></div>
+      <p class="caption"><b>Skill library in simulation.</b> From single-object tabletop grasping to coordinated bimanual grasping and extraction from cabinets and boxes.</p>
+    </div>
+    <div class="table-card reveal">
+      <table>
+        <thead><tr><th>Success on unseen objects (%)</th><th>XHand</th><th>Shadow</th><th>Wuji</th></tr></thead>
+        <tbody><tr class="group"><td colspan="4">Tabletop grasping</td></tr><tr><td>General object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.32)">96.17</span></td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.52</span></td><td><span class="pill" style="background:rgba(31,122,102,0.30)">92.58</span></td></tr><tr><td>Conditional grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.79</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.27)">88.11</span></td></tr><tr><td>Dynamic object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.30)">93.17</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.73</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.58</span></td></tr><tr><td>Tiny / flat object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.27)">87.40</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.31)">94.50</span></td></tr><tr><td>Functional grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.25</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.30</span></td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.20</span></td></tr><tr><td>Multi-object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.40</span></td><td><span class="pill" style="background:rgba(31,122,102,0.32)">95.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.32)">95.50</span></td></tr><tr><td>Grasping in dense clutter</td><td><span class="pill" style="background:rgba(31,122,102,0.27)">88.50</span></td><td><span class="pill" style="background:rgba(31,122,102,0.25)">85.00</span></td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.00</span></td></tr><tr><td>Bimanual grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.20)">77.50</span></td><td><span class="pill" style="background:rgba(31,122,102,0.22)">80.10</span></td><td><span class="pill" style="background:rgba(31,122,102,0.21)">79.20</span></td></tr><tr class="group"><td colspan="4">Confined-space grasping</td></tr><tr><td>In-cabinet grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.16)">71.00</span></td><td><span class="pill" style="background:rgba(31,122,102,0.20)">77.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.07)">58.00</span></td></tr><tr><td>In-box grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.25)">85.60</span></td><td><span class="pill" style="background:rgba(31,122,102,0.27)">87.60</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.60</span></td></tr><tr class="avg"><td>Average</td><td>87.78</td><td>87.01</td><td>86.63</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Held-out test objects in Isaac Sim. Success: lift the object at least 10&nbsp;cm and hold it for 1&nbsp;s, plus the task-specific condition.</p>
+  </div>
+</section>
+
+<section id="embodiments" class="tint">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>03</b>Cross-embodiment</div>
+      <h2>One policy, shared across hands, arms, and mounts.</h2>
+      <p class="lede">Rules are written on geometric quantities computed from the URDF instead of robot-specific constants. A new robot only reruns the calibration.</p>
+    </div>
+    <div class="figure reveal">
+      <div class="frame"><video src="assets/video/embodiments.mp4" poster="assets/video/embodiments.jpg" style="aspect-ratio:5120/3200" muted loop playsinline preload="metadata" aria-label="General object grasping on all 80 embodiments"></video></div>
+      <p class="caption"><b>80 embodiments, one program.</b> Five hands, four arms, two arm mounts, and two hand mounts, all running the same general-grasping policy.</p>
+    </div>
+    <div class="chart reveal"><div class="row"><div class="label">Training configurations<small>24 configurations, unseen objects</small></div><div class="bars"><div class="bar ours" title="Shared policy"><div class="track"><div class="fill" data-v="92.89"></div></div><b>92.9</b></div></div></div><div class="row"><div class="label">Seen hands · unseen arms<small>xArm6 and UR5 with XHand, Shadow, Wuji</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="91.66"></div></div><b>91.7</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="92.03"></div></div><b>92.0</b></div></div></div><div class="row"><div class="label">XHand Pro · unseen hand<small>on the training arms</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="85.54"></div></div><b>85.5</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="90.58"></div></div><b>90.6</b></div></div></div><div class="row"><div class="label">Sharpa · unseen hand<small>on the training arms</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="72.76"></div></div><b>72.8</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="93.67"></div></div><b>93.7</b></div></div></div><div class="row"><div class="label">Unseen hand and unseen arm<small>XHand Pro / Sharpa on xArm6 / UR5</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="78.19"></div></div><b>78.2</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="90.84"></div></div><b>90.8</b></div></div></div></div>
+    <div class="legend"><span><i class="ours"></i>Zero-shot: no change to code or parameters</span><span><i class="few"></i>Few-shot: agent tunes for at most 30 minutes</span></div>
+    <p class="note">General object grasping, success (%) on unseen objects. The shared policy is developed on 24 configurations: XHand, Shadow, Wuji × xArm7, Franka × two arm mounts × two hand mounts.</p>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>04</b>Comparison</div>
+      <h2>Against learning-based methods, on their own protocols.</h2>
+      <p class="lede">Each code policy is developed and evaluated under the baseline's own simulator, embodiment, objects, and success criterion.</p>
+    </div>
+    <div class="chart reveal"><div class="row"><div class="label">General objects<small>vs. 𝒯(ℛ,𝒪) Grasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="98.1"></div></div><b>98.1</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="94.6"></div></div><b>94.6</b></div></div></div><div class="row"><div class="label">Tiny objects<small>vs. DemoGrasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="68.6"></div></div><b>68.6</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="39.4"></div></div><b>39.4</b></div></div></div><div class="row"><div class="label">Functional grasping<small>vs. CorDex · stability only</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="82.2"></div></div><b>82.2</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="60.0"></div></div><b>60.0</b></div></div></div><div class="row"><div class="label">Multi-object grasping<small>vs. MoDex</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="67.6"></div></div><b>67.6</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="59.2"></div></div><b>59.2</b></div></div></div><div class="row"><div class="label">Dense clutter<small>vs. AdaClearGrasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="97.1"></div></div><b>97.1</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="76.0"></div></div><b>76.0</b></div></div></div><div class="row"><div class="label">Bimanual grasping<small>vs. DexMimicGen</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="100.0"></div></div><b>100.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="88.7"></div></div><b>88.7</b></div></div></div><div class="row"><div class="label">In-cabinet · in-distribution<small>vs. GR00T-N1.7 on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="96.0"></div></div><b>96.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="70.0"></div></div><b>70.0</b></div></div></div><div class="row"><div class="label">In-cabinet · out-of-distribution<small>vs. GR00T-N1.7 on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="98.0"></div></div><b>98.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="0.0"></div></div><b>0.0</b></div></div></div><div class="row"><div class="label">In-box · in-distribution<small>vs. π₀.₅ on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="90.0"></div></div><b>90.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="48.0"></div></div><b>48.0</b></div></div></div><div class="row"><div class="label">In-box · out-of-distribution<small>vs. π₀.₅ on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="90.0"></div></div><b>90.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="20.0"></div></div><b>20.0</b></div></div></div></div>
+    <div class="legend"><span><i class="ours"></i>AgenDexGrasp</span><span><i></i>Learning-based baseline</span></div>
+    <p class="note">Success rate (%). Baselines with released checkpoints are run on paired initial states; the others use the best reported number. On BiDex-100 the leaderboard policies observe RGB images and ours observes point clouds.</p>
   </div>
 </section>
 
 <section id="method" class="tint">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow"><b>01</b>Method</div>
+      <div class="eyebrow"><b>05</b>Method</div>
       <h2>The agent never trains a network. Its only output is an edit to a program.</h2>
-      <p class="lede">Each skill is a closed-loop <em>code policy</em>: an executable program that maps the point clouds of the target and the scene, plus the robot's joint positions, to arm and hand joint targets. Starting from an initial policy, a coding agent improves it one edit at a time, and an edit is kept only if the robot performs better in simulation.</p>
+      <p class="lede">Each skill is a closed-loop <em>code policy</em>: a program that maps target and scene point clouds and joint positions to arm and hand joint targets. A coding agent improves it one edit at a time, and keeps an edit only if the robot performs better in simulation.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><h3>Diagnose</h3><p>Inspect rollouts on training objects: how often the policy succeeds, which objects fail, and in which phase: reaching, closing, or lifting.</p></div>
-      <div class="step"><h3>Propose</h3><p>Write a candidate by editing the code: adjust a parameter, rewrite a rule, or add a behaviour such as recovery from a slip.</p></div>
-      <div class="step"><h3>Simulate</h3><p>Run old and new policies in parallel from identical initial states, on a freshly sampled batch and on a fixed regression set.</p></div>
-      <div class="step"><h3>Verify</h3><p>Accept the edit only if it improves on the random batch and does not get worse on the regression set.</p></div>
+      <div class="step"><h3>Diagnose</h3><p>Inspect rollouts: which objects fail, and in which phase.</p></div>
+      <div class="step"><h3>Propose</h3><p>Edit the code: adjust a parameter, rewrite a rule, or add a behaviour.</p></div>
+      <div class="step"><h3>Simulate</h3><p>Run old and new policies from identical initial states, on a fresh batch and a fixed regression set.</p></div>
+      <div class="step"><h3>Verify</h3><p>Keep the edit only if it improves on the fresh batch without regressing.</p></div>
     </div>
-    <p class="rule reveal">Every edit and its outcome is recorded and shown to the agent in later iterations. Test objects are never simulated during development; the frozen policy is evaluated on them once.</p>
+    <p class="rule reveal">Test objects are never simulated during development; the frozen policy is evaluated on them once.</p>
     <div class="figure reveal">
       <div class="frame"><img src="assets/img/pipeline.jpg" alt="AgenDexGrasp pipeline: task description and assets, agentic skill development loop, skill library, cross-embodiment transfer"></div>
-      <p class="caption"><b>Pipeline.</b> Given a task description and object assets, the agent develops closed-loop code policies through iterative failure diagnosis, code editing, simulation, and verification. The policies form a reusable skill library and generalize across embodiments through geometry-conditioned rules and a one-time kinematic calibration.</p>
+      <p class="caption"><b>Pipeline.</b> From a task description and object assets, the agent develops code policies that form a reusable skill library and transfer across embodiments through a one-time kinematic calibration.</p>
     </div>
   </div>
 </section>
@@ -120,9 +216,9 @@
 <section id="code">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow"><b>02</b>Code policies</div>
+      <div class="eyebrow"><b>06</b>Code policies</div>
       <h2>Skills you can read.</h2>
-      <p class="lede">A skill is a program instead of network weights, so its behaviour can be inspected and its failures traced to specific rules. Below, the calibrate-and-plan structure shared by every embodiment, followed by excerpts from policies the agent wrote.</p>
+      <p class="lede">A skill is a program, so its behaviour can be inspected and its failures traced to specific rules.</p>
     </div>
     <div class="code reveal">
       <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Calibrate → plan</button><button class="tab" role="tab" aria-selected="false">Read the scene</button><button class="tab" role="tab" aria-selected="false">Closed-loop step</button><button class="tab" role="tab" aria-selected="false">React to contact</button></div>
@@ -255,99 +351,6 @@ class _Columns:
         self.extra += np.clip(self.want - self.extra, -0.003, 0.003)</pre></div>
     </div>
     <p class="note">Excerpts are shown as written by the agent; omitted code is marked with “…”.</p>
-  </div>
-</section>
-
-<section id="tasks" class="tint">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>03</b>Tasks</div>
-      <h2>Ten grasping tasks, one agent, one infrastructure.</h2>
-      <p class="lede">The same agent and infrastructure independently develop a policy for every task on XHand, Shadow Hand, and Wuji Hand. Only the task description and the assets differ.</p>
-    </div>
-    <div class="figure reveal">
-      <div class="frame"><img src="assets/img/multi_task.jpg" alt="Simulation rollouts across the dexterous grasping tasks"></div>
-      <p class="caption"><b>Skill library in simulation.</b> From single-object tabletop grasping to coordinated bimanual grasping and extraction from cabinets and boxes.</p>
-    </div>
-    <div class="table-card reveal">
-      <table>
-        <thead><tr><th>Success on unseen objects (%)</th><th>XHand</th><th>Shadow</th><th>Wuji</th></tr></thead>
-        <tbody><tr class="group"><td colspan="4">Tabletop grasping</td></tr><tr><td>General object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.32)">96.17</span></td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.52</span></td><td><span class="pill" style="background:rgba(31,122,102,0.30)">92.58</span></td></tr><tr><td>Conditional grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.79</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.27)">88.11</span></td></tr><tr><td>Dynamic object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.30)">93.17</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.73</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.58</span></td></tr><tr><td>Tiny / flat object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.27)">87.40</span></td><td><span class="pill" style="background:rgba(31,122,102,0.28)">89.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.31)">94.50</span></td></tr><tr><td>Functional grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.25</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.30</span></td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.20</span></td></tr><tr><td>Multi-object grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.31)">93.40</span></td><td><span class="pill" style="background:rgba(31,122,102,0.32)">95.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.32)">95.50</span></td></tr><tr><td>Grasping in dense clutter</td><td><span class="pill" style="background:rgba(31,122,102,0.27)">88.50</span></td><td><span class="pill" style="background:rgba(31,122,102,0.25)">85.00</span></td><td><span class="pill" style="background:rgba(31,122,102,0.29)">91.00</span></td></tr><tr><td>Bimanual grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.20)">77.50</span></td><td><span class="pill" style="background:rgba(31,122,102,0.22)">80.10</span></td><td><span class="pill" style="background:rgba(31,122,102,0.21)">79.20</span></td></tr><tr class="group"><td colspan="4">Confined-space grasping</td></tr><tr><td>In-cabinet grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.16)">71.00</span></td><td><span class="pill" style="background:rgba(31,122,102,0.20)">77.20</span></td><td><span class="pill" style="background:rgba(31,122,102,0.07)">58.00</span></td></tr><tr><td>In-box grasping</td><td><span class="pill" style="background:rgba(31,122,102,0.25)">85.60</span></td><td><span class="pill" style="background:rgba(31,122,102,0.27)">87.60</span></td><td><span class="pill" style="background:rgba(31,122,102,0.26)">86.60</span></td></tr><tr class="avg"><td>Average</td><td>87.78</td><td>87.01</td><td>86.63</td></tr></tbody>
-      </table>
-    </div>
-    <p class="note">Single-embodiment setting, Isaac Sim at 120&nbsp;Hz. Success means lifting the object by at least 10&nbsp;cm and holding it for at least 1&nbsp;s, plus the task-specific condition; confined-space tasks require the object to end outside the cabinet or above the box. All numbers are on held-out test objects.</p>
-  </div>
-</section>
-
-<section id="embodiments">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>04</b>Cross-embodiment</div>
-      <h2>One policy, shared across hands, arms, and mounts.</h2>
-      <p class="lede">Robot-specific constants are replaced by rules written on geometric quantities computed from the URDF: how far the hand opens under a shared closing motion, how far the thumb retracts, which palm poses the arm can reach. The program is never told which robot it controls, so deploying on a new one requires only rerunning the calibration.</p>
-    </div>
-    <div class="figure reveal">
-      <div class="frame"><img src="assets/img/cross_emb.jpg" alt="General object grasping on all 80 embodiments"></div>
-      <p class="caption"><b>80 embodiments, one program.</b> Five hands, four arms, table and wall mounts, parallel and vertical hand mounts, all running the same general-grasping policy.</p>
-    </div>
-    <div class="chart reveal"><div class="row"><div class="label">Training configurations<small>24 configurations, unseen objects</small></div><div class="bars"><div class="bar ours" title="Shared policy"><div class="track"><div class="fill" data-v="92.89"></div></div><b>92.9</b></div></div></div><div class="row"><div class="label">Seen hands · unseen arms<small>xArm6 and UR5 with XHand, Shadow, Wuji</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="91.66"></div></div><b>91.7</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="92.03"></div></div><b>92.0</b></div></div></div><div class="row"><div class="label">XHand Pro · unseen hand<small>on the training arms</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="85.54"></div></div><b>85.5</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="90.58"></div></div><b>90.6</b></div></div></div><div class="row"><div class="label">Sharpa · unseen hand<small>on the training arms</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="72.76"></div></div><b>72.8</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="93.67"></div></div><b>93.7</b></div></div></div><div class="row"><div class="label">Unseen hand and unseen arm<small>XHand Pro / Sharpa on xArm6 / UR5</small></div><div class="bars"><div class="bar ours" title="Zero-shot"><div class="track"><div class="fill" data-v="78.19"></div></div><b>78.2</b></div><div class="bar few" title="Few-shot"><div class="track"><div class="fill" data-v="90.84"></div></div><b>90.8</b></div></div></div></div>
-    <div class="legend"><span><i class="ours"></i>Zero-shot: no change to code or parameters</span><span><i class="few"></i>Few-shot: agent tunes for at most 30 minutes</span></div>
-    <p class="note">General object grasping, success (%) on unseen objects. The shared policy is developed on 24 configurations (XHand, Shadow, Wuji × xArm7, Franka × two arm mounts × two hand mounts). On five harder tasks with seven arms, six wrist connectors, and twelve hands, zero-shot success averages 82.8% on seen configurations and 83.1%, 77.7%, and 78.6% with an unseen connector, hand, and arm.</p>
-  </div>
-</section>
-
-<section id="comparison" class="tint">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>05</b>Comparison</div>
-      <h2>Against learning-based methods, on their own protocols.</h2>
-      <p class="lede">For each task we develop and evaluate a code policy under the setup of the corresponding baseline: its simulator, embodiment, objects, and success criterion.</p>
-    </div>
-    <div class="chart reveal"><div class="row"><div class="label">General objects<small>vs. 𝒯(ℛ,𝒪) Grasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="98.1"></div></div><b>98.1</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="94.6"></div></div><b>94.6</b></div></div></div><div class="row"><div class="label">Tiny objects<small>vs. DemoGrasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="68.6"></div></div><b>68.6</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="39.4"></div></div><b>39.4</b></div></div></div><div class="row"><div class="label">Functional grasping<small>vs. CorDex · stability only</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="82.2"></div></div><b>82.2</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="60.0"></div></div><b>60.0</b></div></div></div><div class="row"><div class="label">Multi-object grasping<small>vs. MoDex</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="67.6"></div></div><b>67.6</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="59.2"></div></div><b>59.2</b></div></div></div><div class="row"><div class="label">Dense clutter<small>vs. AdaClearGrasp</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="97.1"></div></div><b>97.1</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="76.0"></div></div><b>76.0</b></div></div></div><div class="row"><div class="label">Bimanual grasping<small>vs. DexMimicGen</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="100.0"></div></div><b>100.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="88.7"></div></div><b>88.7</b></div></div></div><div class="row"><div class="label">In-cabinet · in-distribution<small>vs. GR00T-N1.7 on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="96.0"></div></div><b>96.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="70.0"></div></div><b>70.0</b></div></div></div><div class="row"><div class="label">In-cabinet · out-of-distribution<small>vs. GR00T-N1.7 on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="98.0"></div></div><b>98.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="0.0"></div></div><b>0.0</b></div></div></div><div class="row"><div class="label">In-box · in-distribution<small>vs. π₀.₅ on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="90.0"></div></div><b>90.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="48.0"></div></div><b>48.0</b></div></div></div><div class="row"><div class="label">In-box · out-of-distribution<small>vs. π₀.₅ on BiDex-100</small></div><div class="bars"><div class="bar ours" title="AgenDexGrasp"><div class="track"><div class="fill" data-v="90.0"></div></div><b>90.0</b></div><div class="bar " title="Baseline"><div class="track"><div class="fill" data-v="20.0"></div></div><b>20.0</b></div></div></div></div>
-    <div class="legend"><span><i class="ours"></i>AgenDexGrasp</span><span><i></i>Learning-based baseline</span></div>
-    <p class="note">Success rate (%). Baselines with released checkpoints are run head-to-head on paired initial states; for the others we follow the official protocol and compare with the best reported number. The tiny-object split is built by downscaling unseen objects. CorDex is compared on grasp stability only. On BiDex-100 the leaderboard policies observe RGB images, whereas our code policy observes point clouds.</p>
-  </div>
-</section>
-
-<section id="real">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>06</b>Real world</div>
-      <h2>From simulation to a real arm and hand.</h2>
-      <p class="lede">We deploy the skills on a real robot for general object grasping, tiny object grasping, and grasping in dense clutter, with the same success criteria as in simulation.</p>
-    </div>
-    <div class="vlist">
-      <article class="vrow reveal">
-        <div class="vtext">
-          <span class="vnum">01</span>
-          <h3>General objects</h3>
-          <p>Everyday objects of varied shape and size, grasped one at a time from the table: a baseball, a toy car, a cup, a can, fruit models, and more.</p>
-          <span class="vmeta">10 objects</span>
-          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="0.5" class="on">0.5×</button><button type="button" data-rate="1">1×</button></div>
-        </div>
-        <video src="assets/video/general.mp4" poster="assets/video/general.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
-      </article>
-      <article class="vrow reveal">
-        <div class="vtext">
-          <span class="vnum">02</span>
-          <h3>Tiny objects</h3>
-          <p>Small and flat objects that leave little room between the fingertips and the table.</p>
-          <span class="vmeta">8 objects</span>
-          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="0.5" class="on">0.5×</button><button type="button" data-rate="1">1×</button></div>
-        </div>
-        <video src="assets/video/tiny.mp4" poster="assets/video/tiny.jpg" style="aspect-ratio:2344/1440" muted loop playsinline preload="metadata"></video>
-      </article>
-      <article class="vrow reveal">
-        <div class="vtext">
-          <span class="vnum">03</span>
-          <h3>Dense clutter</h3>
-          <p>Picking a target out of a pile of objects without lifting its neighbours.</p>
-          <span class="vmeta">8 targets</span>
-          <div class="speed" role="group" aria-label="Playback speed"><button type="button" data-rate="0.5" class="on">0.5×</button><button type="button" data-rate="1">1×</button></div>
-        </div>
-        <video src="assets/video/clutter.mp4" poster="assets/video/clutter.jpg" style="aspect-ratio:2028/1440" muted loop playsinline preload="metadata"></video>
-      </article>
-    </div>
   </div>
 </section>
 

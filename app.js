@@ -49,7 +49,6 @@
     for (const e of entries) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
   }, { threshold: 0.35 });
   $("video").forEach((v) => {
-    v.playbackRate = 0.5;
     play.observe(v);
     v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
   });
